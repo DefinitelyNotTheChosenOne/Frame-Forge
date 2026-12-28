@@ -1,24 +1,27 @@
 # Frame Forge
 
-**GPU video enhancement for Windows**
+**GPU video enhancement for Windows 10 & 11 · by Oso Labs**
 
 Watch local videos or enhance a Brave window in real time. FrameForge can generate intermediate frames for smoother motion, upscale the picture, and save an enhanced copy when you want to keep the result.
 
-**[Download FrameForge for Windows 11 x64](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/download/v0.1.0/FrameForge-Setup-0.1.0-x64.exe)** &nbsp; · &nbsp; [Release notes](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/tag/v0.1.0) &nbsp; · &nbsp; [Report a problem](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/issues/new)
+**[Download FrameForge for Windows 10 / 11 x64](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/download/v1.1.0/FrameForge-Setup-1.1.0-x64.exe)** &nbsp; · &nbsp; [Release notes](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/tag/v1.1.0) &nbsp; · &nbsp; [Report a problem](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/issues/new)
 
-> **Version 0.1.0 · Preview**  
+[♥ Support me on Ko-fi](https://ko-fi.com/definitelynotthechosenone) &nbsp; · &nbsp; [Follow me on GitHub](https://github.com/DefinitelyNotTheChosenOne)
+
+> **Version 1.1.0 · Windows 10 & 11**  
+> Now supports **Windows 10 (version 1903 / build 18362 or later)** and **Windows 11 x64**.  
 > The installer is unsigned. Check its SHA-256 against the value below before running it. Setup needs an internet connection to download about 232 MB of media tools.
 
 ## Get started
 
-1. Download `FrameForge-Setup-0.1.0-x64.exe` and run it. You’ll need Microsoft Edge WebView2 Runtime and a Direct3D 11 compatible GPU with an up-to-date driver.
-2. Review the download notice and choose **Install**. Setup retrieves [mpv](https://github.com/zhongfly/mpv-winbuild/releases/tag/2026-12-19-af46702b05), [FFmpeg and ffprobe](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-12-18-12-47) directly from their publishers. It checks both archives and all three executables before installation.
+1. Download `FrameForge-Setup-1.1.0-x64.exe` and run it. You’ll need Windows 10 (1903+) or Windows 11 x64, [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/), and a Direct3D 11 compatible GPU with an up-to-date driver. Setup will let you know if WebView2 Runtime is missing on Windows 10.
+2. Review the download notice and choose **Install**. Setup retrieves [mpv](https://github.com/zhongfly/mpv-winbuild/releases/tag/2026-12-19-af46702b05), [FFmpeg and ffprobe](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-12-18-12-47) directly from their publishers, unpacks both archives with its built-in extractor, and checks both archives and all three executables against their expected SHA-256 hashes before installation.
 3. Open **FrameForge** from the Start menu. Choose a workspace to begin.
 
 | Workspace | What you can do |
 | --- | --- |
 | **Video player** | Drop in a file or open a folder. Compare the original picture with upscaling, sharpening and motion smoothing. |
-| **Web video** | Enhance a visible browser window while keeping the site's playback, subtitle and fullscreen controls. No browser extension is required. |
+| **Web video** | Enhance a visible Brave window while keeping the site's playback, subtitle and fullscreen controls. No browser extension is required. |
 | **Converter** | Save an enhanced copy. Try a short clip first and preview the result. |
 | **Performance** | Check rendering speed and GPU usage as you adjust quality. |
 
@@ -29,6 +32,8 @@ Watch local videos or enhance a Brave window in real time. FrameForge can genera
 3. Leave **Source** on **Auto** while the video plays. Choose **Lanczos (GPU)** for **Native Display**, **1080p**, **1440p**, **4K** or a custom output size.
 4. Turn on **GPU frame generation** and set **Target FPS**. Try **120 fps** first, then **144**, **165** or **240** if your screen supports it. **Custom** accepts 24–240 fps.
 5. Start the overlay. You can adjust the frame rate while watching. Stop and restart the overlay to change the output resolution.
+
+*Windows 10 note:* Browser window capture uses Windows Graphics Capture (Windows 10 1903+). On Windows 10, Windows may display a yellow capture border around the captured Brave window, and cursor hiding requires Windows 10 version 2004 (build 19041) or later.
 
 | Shortcut | Action |
 | --- | --- |
@@ -49,17 +54,23 @@ The target is a requested frame rate. **Draws/s** counts rendering work and can 
 <details>
 <summary><strong>Verify the installer and manage your installation</strong></summary>
 
-In PowerShell, open the folder containing the download and run `Get-FileHash .\FrameForge-Setup-0.1.0-x64.exe -Algorithm SHA256`. Compare the result with this value.
+In PowerShell, open the folder containing the download and run `Get-FileHash .\FrameForge-Setup-1.1.0-x64.exe -Algorithm SHA256`. Compare the result with this value.
 
 ```text
-aa526add915f8da735b48298f800c04a433eeed5039583975dbe4a3e5d7a41ef
+14e65714139068c6db20f0365e3d12c1274159c894854944a98e733555ba7418
 ```
 
 If the values differ, discard the file. Keep Windows security protections enabled.
 
-To remove FrameForge, open **Settings → Apps → Installed apps → FrameForge → Uninstall**. Local preferences and recent-file information may remain on your PC.
+To remove FrameForge, open **Settings → Apps → Installed apps** (or **Apps & features** on Windows 10) **→ FrameForge → Uninstall**. Local preferences and recent-file information may remain on your PC.
 
 </details>
+
+## Support FrameForge
+
+If FrameForge makes movie nights or your favorite shows a little better, [buy me a coffee on Ko-fi](https://ko-fi.com/definitelynotthechosenone). Your support helps me spend more time improving playback and testing new features.
+
+You can also [follow my work on GitHub](https://github.com/DefinitelyNotTheChosenOne) or [report a playback issue](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/issues/new). Thanks for trying FrameForge!
 
 ---
 
