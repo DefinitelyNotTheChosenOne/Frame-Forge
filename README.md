@@ -2,14 +2,14 @@
 
 **GPU video enhancement for Windows 10 & 11**
 
-Watch local videos or enhance a Brave window in real time. FrameForge can generate intermediate frames for smoother motion, upscale the picture, and save an enhanced copy when you want to keep the result.
+Watch local videos or enhance a browser window in real time. FrameForge can generate intermediate frames for smoother motion, upscale the picture, and save an enhanced copy when you want to keep the result.
 
 **[Download FrameForge for Windows 10 / 11 x64](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/download/v1.1.0/FrameForge-Setup-1.1.0-x64.exe)** &nbsp; · &nbsp; [Release notes](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/tag/v1.1.0) &nbsp; · &nbsp; [Report a problem](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/issues/new)
 
 [♥ Support me on Ko-fi](https://ko-fi.com/definitelynotthechosenone) &nbsp; · &nbsp; [Follow me on GitHub](https://github.com/DefinitelyNotTheChosenOne)
 
 > **Version 1.1.0 · Windows 10 & 11**  
-> Now supports **Windows 10 (version 1903 / build 18362 or later)** and **Windows 11 x64**.  
+> Now supports **Windows 10 (version 1903 / build 18362 or later)** and **Windows 11 x64**, plus browser overlay capture across Chrome, Edge, Brave, Firefox, Opera, Vivaldi, and other desktop browsers.  
 > The installer is unsigned. Check its SHA-256 against the value below before running it. Setup needs an internet connection to download about 232 MB of media tools.
 
 ## Get started
@@ -21,19 +21,19 @@ Watch local videos or enhance a Brave window in real time. FrameForge can genera
 | Workspace | What you can do |
 | --- | --- |
 | **Video player** | Drop in a file or open a folder. Compare the original picture with upscaling, sharpening and motion smoothing. |
-| **Web video** | Enhance a visible Brave window while keeping the site's playback, subtitle and fullscreen controls. No browser extension is required. |
+| **Web video** | Enhance a visible browser window with a seamless overlay while keeping the site's playback, subtitle and fullscreen controls. No browser extension is required. |
 | **Converter** | Save an enhanced copy. Try a short clip first and preview the result. |
 | **Performance** | Check rendering speed and GPU usage as you adjust quality. |
 
-## Watch in Brave
+## Browser overlay
 
-1. Play an unprotected video in a dedicated Brave window. Keep it visible.
-2. In **Web video**, click **Find Brave windows**, choose the matching title and select **Seamless overlay**.
+1. Play an unprotected video in a dedicated browser window (Chrome, Edge, Brave, Firefox, Opera, Vivaldi, etc.). Keep it visible.
+2. In **Web video**, click **Find browser windows**, choose the matching title and select **Seamless overlay**.
 3. Leave **Source** on **Auto** while the video plays. Choose **Lanczos (GPU)** for **Native Display**, **1080p**, **1440p**, **4K** or a custom output size.
 4. Turn on **GPU frame generation** and set **Target FPS**. Try **120 fps** first, then **144**, **165** or **240** if your screen supports it. **Custom** accepts 24–240 fps.
 5. Start the overlay. You can adjust the frame rate while watching. Stop and restart the overlay to change the output resolution.
 
-*Windows 10 note:* Browser window capture uses Windows Graphics Capture (Windows 10 1903+). On Windows 10, Windows may display a yellow capture border around the captured Brave window, and cursor hiding requires Windows 10 version 2004 (build 19041) or later.
+*Windows 10 note:* Browser overlay uses Windows Graphics Capture (Windows 10 1903+). On Windows 10, Windows may display a yellow capture border around the captured browser window, and cursor hiding requires Windows 10 version 2004 (build 19041) or later.
 
 | Shortcut | Action |
 | --- | --- |
@@ -57,7 +57,7 @@ The target is a requested frame rate. **Draws/s** counts rendering work and can 
 In PowerShell, open the folder containing the download and run `Get-FileHash .\FrameForge-Setup-1.1.0-x64.exe -Algorithm SHA256`. Compare the result with this value.
 
 ```text
-14e65714139068c6db20f0365e3d12c1274159c894854944a98e733555ba7418
+97a170283451f215c21cced45668a2baa0fc3423bb9a2a6696b4ef2c1474d185
 ```
 
 If the values differ, discard the file. Keep Windows security protections enabled.
