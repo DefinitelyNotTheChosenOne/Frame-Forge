@@ -4,17 +4,17 @@
 
 Watch local videos or enhance a browser window in real time. FrameForge can generate intermediate frames for smoother motion, upscale the picture, and save an enhanced copy when you want to keep the result.
 
-**[Download FrameForge for Windows 10 / 11 x64](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/download/v1.1.0/FrameForge-Setup-1.1.0-x64.exe)** &nbsp; · &nbsp; [Release notes](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/tag/v1.1.0) &nbsp; · &nbsp; [Report a problem](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/issues/new)
+**[Download FrameForge for Windows 10 / 11 x64](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/download/v1.2.0/FrameForge-Setup-1.2.0-x64.exe)** &nbsp; · &nbsp; [Release notes](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/tag/v1.2.0) &nbsp; · &nbsp; [Report a problem](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/issues/new)
 
 [♥ Support me on Ko-fi](https://ko-fi.com/definitelynotthechosenone) &nbsp; · &nbsp; [Follow me on GitHub](https://github.com/DefinitelyNotTheChosenOne)
 
-> **Version 1.1.0 · Windows 10 & 11**  
-> Now supports **Windows 10 (version 1903 / build 18362 or later)** and **Windows 11 x64**, plus browser overlay capture across Chrome, Edge, Brave, Firefox, Opera, Vivaldi, and other desktop browsers.  
+> **Version 1.2.0 · Windows 10 & 11**  
+> **New in 1.2.0** · [Anime4K now runs offline](#anime4k-offline) in the player, browser overlay and converter. Choose from six presets, adjust line weight and tune GPU workgroup size.  
 > The installer is unsigned. Check its SHA-256 against the value below before running it. Setup needs an internet connection to download about 232 MB of media tools.
 
 ## Get started
 
-1. Download `FrameForge-Setup-1.1.0-x64.exe` and run it. You’ll need Windows 10 (1903+) or Windows 11 x64, [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/), and a Direct3D 11 compatible GPU with an up-to-date driver. Setup will let you know if WebView2 Runtime is missing on Windows 10.
+1. Download `FrameForge-Setup-1.2.0-x64.exe` and run it. You’ll need Windows 10 (1903+) or Windows 11 x64, [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/), and a Direct3D 11 compatible GPU with an up-to-date driver. Setup will let you know if WebView2 Runtime is missing on Windows 10.
 2. Review the download notice and choose **Install**. Setup retrieves [mpv](https://github.com/zhongfly/mpv-winbuild/releases/tag/2026-12-19-af46702b05), [FFmpeg and ffprobe](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-12-18-12-47) directly from their publishers, unpacks both archives with its built-in extractor, and checks both archives and all three executables against their expected SHA-256 hashes before installation.
 3. Open **FrameForge** from the Start menu. Choose a workspace to begin.
 
@@ -43,6 +43,26 @@ Watch local videos or enhance a browser window in real time. FrameForge can gene
 
 **Privacy** · The desktop overlay processes the selected window locally. Anything you open in that window can enter the capture, including other tabs. Stop the overlay when you're finished. Protected video is unsupported.
 
+## Anime4K offline
+
+Choose **Anime4K CNN** in **Enhancement → Upscaling → Algorithm**, the Converter’s **Export enhancement** panel, or **Web video → Upscaling**. All 12 shaders are built in. No account or model download is needed. The browser controls are in FrameForge’s desktop overlay. The separate browser extension uses its own renderer.
+
+| Preset | What it does |
+| --- | --- |
+| CNN only | Upscale without extra restoration |
+| A | Restore details |
+| B | Apply softer restoration |
+| C | Denoise while enlarging |
+| A+A | Restore again after the first enlargement |
+| B+B | Apply a second soft restoration pass |
+| C+A | Denoise and then restore |
+
+Start with **Auto** and **Mode A**. Turn on **Darken Lines** to deepen outlines or **Thin Lines** to refine heavier lines. Both start off. Their initial strengths are 1.50 and 0.60. Reduce the strength if faces or text look too sharp. Each export job keeps its own settings.
+
+**Workgroup size** changes how GPU threads process CNN layers. Auto keeps the standard fragment shaders. Try 8×8, 16×16 or 32×8 to run those layers as compute shaders on compatible GPUs. A larger group does not guarantee faster playback.
+
+Upscaling normally starts above 1.2× enlargement on both axes. For a browser window up to 1920×1080, **Process at 2×** can enlarge the capture internally and fit it back to the window. This can increase GPU load. Line effects can run without upscaling. Check the CNN activity indicator during playback. With Anime4K in Converter, Original means 2×. The Vulkan export path accepts input up to 1080p.
+
 ## Tune the picture
 
 - **For animation**, start with **Anime Clean**. If fast cuts cause ghosting around faces or subtitles, reduce motion strength or switch frame generation off for that scene.
@@ -54,10 +74,10 @@ The target is a requested frame rate. **Draws/s** counts rendering work and can 
 <details>
 <summary><strong>Verify the installer and manage your installation</strong></summary>
 
-In PowerShell, open the folder containing the download and run `Get-FileHash .\FrameForge-Setup-1.1.0-x64.exe -Algorithm SHA256`. Compare the result with this value.
+In PowerShell, open the folder containing the download and run `Get-FileHash .\FrameForge-Setup-1.2.0-x64.exe -Algorithm SHA256`. Compare the result with this value.
 
 ```text
-6710006bc980e8d0d9496ac409a523247f250729f0d5c0dedddc39d573f86e8a
+b508ff8088fd87330d9d55d9b29aeee534f7a8a2c4cc4dc6e75a601653c04b85
 ```
 
 If the values differ, discard the file. Keep Windows security protections enabled.
