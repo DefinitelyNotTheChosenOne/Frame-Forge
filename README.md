@@ -1,6 +1,6 @@
 # Frame Forge
 
-**GPU video enhancement for Windows 10 & 11 · by Oso Labs**
+**GPU video enhancement for Windows 10 & 11**
 
 Watch local videos or enhance a Brave window in real time. FrameForge can generate intermediate frames for smoother motion, upscale the picture, and save an enhanced copy when you want to keep the result.
 
