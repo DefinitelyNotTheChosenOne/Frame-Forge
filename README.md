@@ -57,7 +57,7 @@ The target is a requested frame rate. **Draws/s** counts rendering work and can 
 In PowerShell, open the folder containing the download and run `Get-FileHash .\FrameForge-Setup-1.1.0-x64.exe -Algorithm SHA256`. Compare the result with this value.
 
 ```text
-97a170283451f215c21cced45668a2baa0fc3423bb9a2a6696b4ef2c1474d185
+6710006bc980e8d0d9496ac409a523247f250729f0d5c0dedddc39d573f86e8a
 ```
 
 If the values differ, discard the file. Keep Windows security protections enabled.
