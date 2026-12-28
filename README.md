@@ -18,7 +18,7 @@ Watch local videos or enhance a Brave window in real time. FrameForge can genera
 | Workspace | What you can do |
 | --- | --- |
 | **Video player** | Drop in a file or open a folder. Compare the original picture with upscaling, sharpening and motion smoothing. |
-| **Web video** | Enhance a visible Brave window while keeping the site's playback, subtitle and fullscreen controls. No browser extension is required. |
+| **Web video** | Enhance a visible browser window while keeping the site's playback, subtitle and fullscreen controls. No browser extension is required. |
 | **Converter** | Save an enhanced copy. Try a short clip first and preview the result. |
 | **Performance** | Check rendering speed and GPU usage as you adjust quality. |
 
