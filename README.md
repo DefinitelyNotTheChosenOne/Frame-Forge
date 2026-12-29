@@ -4,26 +4,26 @@
 
 Watch local videos or enhance a browser window in real time. FrameForge can generate intermediate frames for smoother motion, upscale the picture, and save an enhanced copy when you want to keep the result.
 
-**[Download FrameForge for Windows 10 / 11 x64](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/download/v1.2.4/FrameForge-Setup-1.2.4-x64.exe)** &nbsp; · &nbsp; [Release notes](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/tag/v1.2.4) &nbsp; · &nbsp; [Report a problem](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/issues/new)
+**[Download FrameForge for Windows 10 / 11 x64](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/download/v1.2.5/FrameForge-Setup-1.2.5-x64.exe)** &nbsp; · &nbsp; [Release notes](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/tag/v1.2.5) &nbsp; · &nbsp; [Report a problem](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/issues/new)
 
 [♥ Support me on Ko-fi](https://ko-fi.com/definitelynotthechosenone) &nbsp; · &nbsp; [Follow me on GitHub](https://github.com/DefinitelyNotTheChosenOne)
 
-> **Version 1.2.4 · Windows 10 & 11**  
-> **New in 1.2.4** · Fixed periodic 1-second Browser overlay stuttering (including mixed-refresh multi-monitor setups), wired live Browser overlay telemetry into **Performance** while keeping the overlay running across tabs, added plain-English **Bad → Excellent** Benchmark PC ratings, and removed the redundant Models tab.  
+> **Version 1.2.5 · Windows 10 & 11**  
+> **New in 1.2.5** · Cooler, non-overshooting VSync pacing on mixed-refresh displays (never wastes GPU load/heat rendering above your Target FPS or monitor Hz) and live **dual-monitor detection** across **Web video**, **Video player**, and **Performance**.  
 > The installer is unsigned. Check its SHA-256 against the value below before running it. Setup needs an internet connection to download about 232 MB of media tools.
 
 ## Get started
 
-1. Download `FrameForge-Setup-1.2.4-x64.exe`. If you’re upgrading, close FrameForge first, then run the installer. You’ll need Windows 10 (1903+) or Windows 11 x64, [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/), and a Direct3D 11 compatible GPU with an up-to-date driver. Setup will let you know if WebView2 Runtime is missing on Windows 10.
+1. Download `FrameForge-Setup-1.2.5-x64.exe`. If you’re upgrading, close FrameForge first, then run the installer. You’ll need Windows 10 (1903+) or Windows 11 x64, [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/), and a Direct3D 11 compatible GPU with an up-to-date driver. Setup will let you know if WebView2 Runtime is missing on Windows 10.
 2. Review the download notice and choose **Install**. Setup retrieves [mpv](https://github.com/zhongfly/mpv-winbuild/releases/tag/2026-12-19-af46702b05), [FFmpeg and ffprobe](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-12-18-12-47) directly from their publishers, unpacks both archives with its built-in extractor, and checks both archives and all three executables against their expected SHA-256 hashes before installation.
 3. Open **FrameForge** from the Start menu. Choose a workspace to begin.
 
 | Workspace | What you can do |
 | --- | --- |
 | **Video player** | Drop in a file or open a folder. Compare the original picture with upscaling, sharpening and motion smoothing. |
-| **Web video** | Enhance a visible browser window with a seamless overlay while keeping the site's playback, subtitle and fullscreen controls. No browser extension is required. |
+| **Web video** | Enhance a visible browser window with a seamless overlay while keeping the site's playback, subtitle and fullscreen controls. Detects which monitor each browser window is on automatically. No browser extension is required. |
 | **Converter** | Save an enhanced copy. Try a short clip first and preview the result. |
-| **Performance** | Check live rendering speed, frame timing and GPU usage for either local video playback or an active browser overlay. |
+| **Performance** | Check live rendering speed, active playing monitor, frame timing and GPU usage for either local video playback or an active browser overlay. |
 | **Benchmark** | Run a quick PC test and get a plain-English rating (**Bad** to **Excellent**) with recommended settings. |
 
 ## Compare your picture
@@ -46,11 +46,11 @@ Open **Benchmark → Run test** (or **Run again** after your first run). FrameFo
 ## Browser overlay
 
 1. Play an unprotected video in a dedicated browser window (Chrome, Edge, Brave, Firefox, Opera, Vivaldi, etc.). Keep it visible.
-2. In **Web video**, click **Find browser windows**, choose the matching title and select **Seamless overlay**.
+2. In **Web video**, click **Find browser windows**, choose the matching title (including its detected monitor and refresh rate) and select **Seamless overlay**.
 3. Leave **Detect video only** on. FrameForge samples motion in the selected window for about 1.25 seconds when you start, detects the moving video rectangle, and measures Auto-FPS strictly inside that rectangle so browser UI animations outside the video don't skew the rate. Subtitles and controls inside the video area are included.
 4. Set **Source** to **Auto** or choose the known video rate. Choose **Lanczos (GPU)** for **Native Display**, **1080p**, **1440p**, **4K** or a custom output size. Choose **Anime4K CNN** for [anime presets and line effects](#anime4k-offline).
-5. Turn on **GPU frame generation** and set **Target FPS**. Match your display or choose a target such as 120, 144, 165 or 240 fps. **Custom** accepts 24–240 fps.
-6. Start the overlay during a moving scene. Keep the page still until the picture appears. Check the detected size in the status line, or switch to **Performance** to view live graphs without stopping the overlay.
+5. Turn on **GPU frame generation** and set **Target FPS**. FrameForge locks to the highest stutter-free Windows VSync divisor at or below your chosen cap and display refresh rate so it never wastes GPU load or heat.
+6. Start the overlay during a moving scene. Keep the page still until the picture appears. Check the detected size and active monitor in the status line, or switch to **Performance** to view live graphs without stopping the overlay.
 
 **If the picture moves or the crop looks wrong**, click **Scan again** after scrolling or changing layouts. A window resize stops the cropped overlay. Restart it at the new size. If detection misses a still scene, try again during motion or switch the site player to fullscreen. To enhance the entire window, turn off **Detect video only** before starting.
 
@@ -95,10 +95,10 @@ Upscaling normally starts above 1.2× enlargement on both axes. For a browser wi
 <details>
 <summary><strong>Verify the installer and manage your installation</strong></summary>
 
-In PowerShell, open the folder containing the download and run `Get-FileHash .\FrameForge-Setup-1.2.4-x64.exe -Algorithm SHA256`. Compare the result with this value.
+In PowerShell, open the folder containing the download and run `Get-FileHash .\FrameForge-Setup-1.2.5-x64.exe -Algorithm SHA256`. Compare the result with this value.
 
 ```text
-019c41bbf91122d94ff874bc7628badc452f2d495a858907d2f8ed6874277c6f
+db5a28bac097ff51aa714abf6e123f65ae2bd079b245de1be1c5b403bc6887ab
 ```
 
 If the values differ, discard the file. Keep Windows security protections enabled.
