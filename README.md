@@ -4,17 +4,17 @@
 
 Watch local videos or enhance a browser window in real time. FrameForge can generate intermediate frames for smoother motion, upscale the picture, and save an enhanced copy when you want to keep the result.
 
-**[Download FrameForge for Windows 10 / 11 x64](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/download/v1.2.2/FrameForge-Setup-1.2.2-x64.exe)** &nbsp; · &nbsp; [Release notes](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/tag/v1.2.2) &nbsp; · &nbsp; [Report a problem](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/issues/new)
+**[Download FrameForge for Windows 10 / 11 x64](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/download/v1.2.3/FrameForge-Setup-1.2.3-x64.exe)** &nbsp; · &nbsp; [Release notes](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/tag/v1.2.3) &nbsp; · &nbsp; [Report a problem](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/issues/new)
 
 [♥ Support me on Ko-fi](https://ko-fi.com/definitelynotthechosenone) &nbsp; · &nbsp; [Follow me on GitHub](https://github.com/DefinitelyNotTheChosenOne)
 
-> **Version 1.2.2 · Windows 10 & 11**  
-> **New in 1.2.2** · Drag the divider to [compare your picture](#compare-your-picture), pick a frame rate with one click, and [see what your benchmark means](#understand-your-results).  
+> **Version 1.2.3 · Windows 10 & 11**  
+> **New in 1.2.3** · Faster, cleaner **Detect video only** startup (Auto-FPS now measures strictly inside the detected video box and skips redundant startup shader reconfiguration) and a cleaner sidebar without the duplicate Enhancement link.  
 > The installer is unsigned. Check its SHA-256 against the value below before running it. Setup needs an internet connection to download about 232 MB of media tools.
 
 ## Get started
 
-1. Download `FrameForge-Setup-1.2.2-x64.exe`. If you’re upgrading, close FrameForge first, then run the installer. You’ll need Windows 10 (1903+) or Windows 11 x64, [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/), and a Direct3D 11 compatible GPU with an up-to-date driver. Setup will let you know if WebView2 Runtime is missing on Windows 10.
+1. Download `FrameForge-Setup-1.2.3-x64.exe`. If you’re upgrading, close FrameForge first, then run the installer. You’ll need Windows 10 (1903+) or Windows 11 x64, [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/), and a Direct3D 11 compatible GPU with an up-to-date driver. Setup will let you know if WebView2 Runtime is missing on Windows 10.
 2. Review the download notice and choose **Install**. Setup retrieves [mpv](https://github.com/zhongfly/mpv-winbuild/releases/tag/2026-12-19-af46702b05), [FFmpeg and ffprobe](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-12-18-12-47) directly from their publishers, unpacks both archives with its built-in extractor, and checks both archives and all three executables against their expected SHA-256 hashes before installation.
 3. Open **FrameForge** from the Start menu. Choose a workspace to begin.
 
@@ -46,7 +46,7 @@ Open **Benchmark → Run benchmark**. FrameForge uses two sample clips and leave
 
 1. Play an unprotected video in a dedicated browser window (Chrome, Edge, Brave, Firefox, Opera, Vivaldi, etc.). Keep it visible.
 2. In **Web video**, click **Find browser windows**, choose the matching title and select **Seamless overlay**.
-3. Leave **Detect video only** on. FrameForge samples motion in the selected window for about 1.25 seconds when you start. It applies enhancement and frame generation to the detected rectangle. Subtitles and controls inside it are included.
+3. Leave **Detect video only** on. FrameForge samples motion in the selected window for about 1.25 seconds when you start, detects the moving video rectangle, and measures Auto-FPS strictly inside that rectangle so browser UI animations outside the video don't skew the rate. Subtitles and controls inside the video area are included.
 4. Set **Source** to **Auto** or choose the known video rate. Choose **Lanczos (GPU)** for **Native Display**, **1080p**, **1440p**, **4K** or a custom output size. Choose **Anime4K CNN** for [anime presets and line effects](#anime4k-offline).
 5. Turn on **GPU frame generation** and set **Target FPS**. Match your display or choose a target such as 120, 144, 165 or 240 fps. **Custom** accepts 24–240 fps.
 6. Start the overlay during a moving scene. Keep the page still until the picture appears. Check the detected size in the status line.
@@ -65,7 +65,7 @@ Open **Benchmark → Run benchmark**. FrameForge uses two sample clips and leave
 
 ## Anime4K offline
 
-Choose **Anime4K CNN** in **Enhancement → Upscaling → Algorithm**, the Converter’s **Export enhancement** panel, or **Web video → Upscaling**. All 12 shaders are built in. No account or model download is needed. The browser controls are in FrameForge’s desktop overlay. The separate browser extension uses its own renderer.
+Choose **Anime4K CNN** in **Video player → Enhancement → Upscaling → Algorithm**, the Converter’s **Export enhancement** panel, or **Web video → Upscaling**. All 12 shaders are built in. No account or model download is needed. The browser controls are in FrameForge’s desktop overlay. The separate browser extension uses its own renderer.
 
 | Preset | What it does |
 | --- | --- |
@@ -94,10 +94,10 @@ Upscaling normally starts above 1.2× enlargement on both axes. For a browser wi
 <details>
 <summary><strong>Verify the installer and manage your installation</strong></summary>
 
-In PowerShell, open the folder containing the download and run `Get-FileHash .\FrameForge-Setup-1.2.2-x64.exe -Algorithm SHA256`. Compare the result with this value.
+In PowerShell, open the folder containing the download and run `Get-FileHash .\FrameForge-Setup-1.2.3-x64.exe -Algorithm SHA256`. Compare the result with this value.
 
 ```text
-be77f9dfb82f08fbfbd21594ba8f5dab628048176f6dd87b96bcb3c9543a8796
+7da87aa18b811d28ba832f20f6f8c7a22553518376b5707c083c28db7525f906
 ```
 
 If the values differ, discard the file. Keep Windows security protections enabled.
