@@ -4,17 +4,17 @@
 
 Watch local videos or enhance a browser window in real time. FrameForge can generate intermediate frames for smoother motion, upscale the picture, and save an enhanced copy when you want to keep the result.
 
-**[Download FrameForge for Windows 10 / 11 x64](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/download/v1.2.11/FrameForge-Setup-1.2.11-x64.exe)** &nbsp; · &nbsp; [Release notes](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/tag/v1.2.11) &nbsp; · &nbsp; [Report a problem](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/issues/new)
+**[Download FrameForge for Windows 10 / 11 x64](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/download/v1.2.12/FrameForge-Setup-1.2.12-x64.exe)** &nbsp; · &nbsp; [Release notes](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/tag/v1.2.12) &nbsp; · &nbsp; [Report a problem](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/issues/new)
 
 [♥ Support me on Ko-fi](https://ko-fi.com/definitelynotthechosenone) &nbsp; · &nbsp; [Follow me on GitHub](https://github.com/DefinitelyNotTheChosenOne)
 
-> **Version 1.2.11 · Windows 10 & 11**  
-> **New in 1.2.11** · Web video uses Lanczos (GPU) for every resolution. This update reduces repeated frames during browser capture and adds optional 120 Hz matching for supported secondary displays.  
+> **Version 1.2.12 · Windows 10 & 11**  
+> **New in 1.2.12** · Removes Windows refresh-rate switching on overlay start/stop, targets each display's native rate cleanly on mixed-refresh setups without dropping to half rate, hardens Auto FPS against repeated high-refresh captures, and reduces vertical scrolling-text ghosting in both Web video and Video player.  
 > The installer is unsigned. Check its SHA-256 against the value below before running it. Setup needs an internet connection to download about 232 MB of media tools.
 
 ## Get started
 
-1. Download `FrameForge-Setup-1.2.11-x64.exe`. If you’re upgrading, close FrameForge first, then run the installer. You’ll need Windows 10 (1903+) or Windows 11 x64, [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/), and a Direct3D 11 compatible GPU with an up-to-date driver. Setup will let you know if WebView2 Runtime is missing on Windows 10.
+1. Download `FrameForge-Setup-1.2.12-x64.exe`. If you’re upgrading, close FrameForge first, then run the installer. You’ll need Windows 10 (1903+) or Windows 11 x64, [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/), and a Direct3D 11 compatible GPU with an up-to-date driver. Setup will let you know if WebView2 Runtime is missing on Windows 10.
 2. Review the download notice and choose **Install**. Setup retrieves [mpv](https://github.com/zhongfly/mpv-winbuild/releases/tag/2026-12-19-af46702b05), [FFmpeg and ffprobe](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-12-18-12-47) directly from their publishers, unpacks both archives with its built-in extractor, and checks both archives and all three executables against their expected SHA-256 hashes before installation.
 3. Open **FrameForge** from the Start menu. Choose a workspace to begin.
 
@@ -30,7 +30,7 @@ Watch local videos or enhance a browser window in real time. FrameForge can gene
 
 1. In **Video player**, open a file and choose an enhancement preset. Try **Anime Clean** for animation.
 2. Select **Compare**. Drag the white handle to see the original picture on the left and the enhanced picture on the right. Double-click the handle to center it. Hold **O** to check the original without processing.
-3. Choose **Enhanced** to watch. Under **Frame generation**, pick your screen’s native rate or half rate (such as **50** / **100** on a 100 Hz monitor, or **60** / **120** / **144** / **240** on high-refresh monitors). You can also choose **Display** or enter a custom rate.
+3. Choose **Enhanced** to watch. Under **Frame generation**, pick **Match display** for your screen’s native rate, or choose a lower cap (such as **50** / **100** on a 100 Hz monitor, or **60** / **80** / **120** / **144** / **240** on high-refresh monitors) or enter a custom rate.
 4. Check **Output** at the bottom of the player to see the processed picture size. FrameForge fits it to your screen. The requested frame rate is a target, and the actual speed can vary.
 
 ## Understand your results
@@ -47,9 +47,9 @@ Open **Benchmark → Run test** (or **Run again** after your first run). FrameFo
 
 1. Play an unprotected video in a dedicated browser window (Chrome, Edge, Brave, Firefox, Opera, Vivaldi, etc.). Keep it visible.
 2. In **Web video**, click **Find browser windows**, choose the matching title (including its detected monitor and refresh rate) and select **Seamless overlay**.
-3. Leave **Detect video only** on. FrameForge samples motion in the selected window for about 1.25 seconds when you start, detects the full video rectangle, and measures Auto-FPS strictly inside that rectangle so browser UI animations outside the video don't skew the rate. Subtitles and controls inside the video area are included.
+3. Leave **Detect video only** on. FrameForge samples motion in the selected window for about 1.25 seconds when you start, detects the full video rectangle, and measures Auto-FPS strictly inside that rectangle so browser UI animations outside the video or repeated high-refresh captures don't skew the rate. Subtitles and controls inside the video area are included.
 4. Set **Source** to **Auto** or choose the known video rate. Web video always uses **Lanczos (GPU)**. For **Output resolution**, choose **Native Display**, **1080p**, **1440p**, **4K** or **Custom**. The picture keeps its aspect ratio.
-5. Enable **GPU frame generation** and choose **Target FPS**. The menu shows rates based on the active display and Windows presentation timing. **Custom** lets you enter a cap. If a 120 FPS overlay is on a supported secondary 144 Hz screen, **Match 120 Hz during playback** temporarily switches it to 120 Hz. This is on by default. Turn it off before starting if you prefer to keep your current refresh rate. The screen may blink briefly when switching and when FrameForge restores 144 Hz on stop.
+5. Enable **GPU frame generation** and choose **Target FPS**. **Match display** targets the selected monitor's native refresh rate without changing Windows display settings, even on mixed-refresh multi-monitor setups (such as a 144 Hz secondary screen alongside a 240 Hz primary). Lower VSync rates and **Custom** caps are also available when you want lower GPU load.
 6. Start the overlay during a moving scene. Keep the page still until the picture appears. Check the detected size and active monitor in the status line, or switch to **Performance** to view live graphs without stopping the overlay.
 
 **If the picture moves or the crop looks wrong**, click **Scan again** after scrolling or changing layouts. A window resize stops the cropped overlay. Restart it at the new size. If detection misses a still scene, try again during motion or switch the site player to fullscreen. To enhance the entire window, turn off **Detect video only** before starting.
@@ -95,10 +95,10 @@ Upscaling normally starts above 1.2× enlargement on both axes. Line effects can
 <details>
 <summary><strong>Verify the installer and manage your installation</strong></summary>
 
-In PowerShell, open the folder containing the download and run `Get-FileHash .\FrameForge-Setup-1.2.11-x64.exe -Algorithm SHA256`. Compare the result with this value.
+In PowerShell, open the folder containing the download and run `Get-FileHash .\FrameForge-Setup-1.2.12-x64.exe -Algorithm SHA256`. Compare the result with this value.
 
 ```text
-08d5f33a48f619916a0ee8110f3461a1ac81333436a627b30f2164e1765e3136
+6752522830278ba303ff8388548d51a33b3359e0a3ef7f6ee0bbbfbc1fdc7ee1
 ```
 
 If the values differ, discard the file. Keep Windows security protections enabled.
