@@ -4,17 +4,17 @@
 
 Watch local videos or enhance a browser window in real time. FrameForge can generate intermediate frames for smoother motion, upscale the picture, and save an enhanced copy when you want to keep the result.
 
-**[Download FrameForge for Windows 10 / 11 x64](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/download/v1.2.8/FrameForge-Setup-1.2.8-x64.exe)** &nbsp; · &nbsp; [Release notes](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/tag/v1.2.8) &nbsp; · &nbsp; [Report a problem](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/issues/new)
+**[Download FrameForge for Windows 10 / 11 x64](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/download/v1.2.9/FrameForge-Setup-1.2.9-x64.exe)** &nbsp; · &nbsp; [Release notes](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/tag/v1.2.9) &nbsp; · &nbsp; [Report a problem](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/issues/new)
 
 [♥ Support me on Ko-fi](https://ko-fi.com/definitelynotthechosenone) &nbsp; · &nbsp; [Follow me on GitHub](https://github.com/DefinitelyNotTheChosenOne)
 
-> **Version 1.2.8 · Windows 10 & 11**  
-> **New in 1.2.8** · Fixed `Detect video only` cropping wide scenes into a narrow vertical strip, added **Ultra Light** + smarter **Video player** and **Web video** defaults and overload protection for ≤ 6 GB GPUs (GTX 1650, 1050 Ti, 1660, 3050) and 100 Hz monitors.  
+> **Version 1.2.9 · Windows 10 & 11**  
+> **New in 1.2.9** · Added live VSync clock auto-sync (`estimated-display-fps`) in both **Web video** and **Video player** to stop continuous late-frame stutter on monitors with fractional crystals (e.g. `99.93 Hz` vs `100 Hz`), Adaptive-Sync / FreeSync (VRR), or external FPS caps, and fixed the **Late frames** label in **Performance**.  
 > The installer is unsigned. Check its SHA-256 against the value below before running it. Setup needs an internet connection to download about 232 MB of media tools.
 
 ## Get started
 
-1. Download `FrameForge-Setup-1.2.8-x64.exe`. If you’re upgrading, close FrameForge first, then run the installer. You’ll need Windows 10 (1903+) or Windows 11 x64, [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/), and a Direct3D 11 compatible GPU with an up-to-date driver. Setup will let you know if WebView2 Runtime is missing on Windows 10.
+1. Download `FrameForge-Setup-1.2.9-x64.exe`. If you’re upgrading, close FrameForge first, then run the installer. You’ll need Windows 10 (1903+) or Windows 11 x64, [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/), and a Direct3D 11 compatible GPU with an up-to-date driver. Setup will let you know if WebView2 Runtime is missing on Windows 10.
 2. Review the download notice and choose **Install**. Setup retrieves [mpv](https://github.com/zhongfly/mpv-winbuild/releases/tag/2026-12-19-af46702b05), [FFmpeg and ffprobe](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-12-18-12-47) directly from their publishers, unpacks both archives with its built-in extractor, and checks both archives and all three executables against their expected SHA-256 hashes before installation.
 3. Open **FrameForge** from the Start menu. Choose a workspace to begin.
 
@@ -95,10 +95,10 @@ Upscaling normally starts above 1.2× enlargement on both axes. For a browser wi
 <details>
 <summary><strong>Verify the installer and manage your installation</strong></summary>
 
-In PowerShell, open the folder containing the download and run `Get-FileHash .\FrameForge-Setup-1.2.8-x64.exe -Algorithm SHA256`. Compare the result with this value.
+In PowerShell, open the folder containing the download and run `Get-FileHash .\FrameForge-Setup-1.2.9-x64.exe -Algorithm SHA256`. Compare the result with this value.
 
 ```text
-644c211ea19666bd4f3621e6d7274cd4a3b2620bf147ff12591a8396aafa93af
+6855b37d7dd810e96a3a897f4acef0761410684c6f4efc73a21234ac26d4efa8
 ```
 
 If the values differ, discard the file. Keep Windows security protections enabled.
