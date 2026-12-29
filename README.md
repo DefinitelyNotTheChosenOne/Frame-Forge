@@ -4,17 +4,17 @@
 
 Watch local videos or enhance a browser window in real time. FrameForge can generate intermediate frames for smoother motion, upscale the picture, and save an enhanced copy when you want to keep the result.
 
-**[Download FrameForge for Windows 10 / 11 x64](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/download/v1.2.10/FrameForge-Setup-1.2.10-x64.exe)** &nbsp; · &nbsp; [Release notes](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/tag/v1.2.10) &nbsp; · &nbsp; [Report a problem](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/issues/new)
+**[Download FrameForge for Windows 10 / 11 x64](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/download/v1.2.11/FrameForge-Setup-1.2.11-x64.exe)** &nbsp; · &nbsp; [Release notes](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/releases/tag/v1.2.11) &nbsp; · &nbsp; [Report a problem](https://github.com/DefinitelyNotTheChosenOne/Frame-Forge/issues/new)
 
 [♥ Support me on Ko-fi](https://ko-fi.com/definitelynotthechosenone) &nbsp; · &nbsp; [Follow me on GitHub](https://github.com/DefinitelyNotTheChosenOne)
 
-> **Version 1.2.10 · Windows 10 & 11**  
-> **New in 1.2.10** · Eliminated periodic "smooth → lag" beat stutter on 100 Hz / 60 Hz monitors (`gfxcapture` capture ceiling raised to `120–240` + `24000/1001` pacing for 23.976 fps web video) and fixed D3D11 GPU overload auto-step-down on GTX 1650 / entry GPUs.  
+> **Version 1.2.11 · Windows 10 & 11**  
+> **New in 1.2.11** · Web video uses Lanczos (GPU) for every resolution. This update reduces repeated frames during browser capture and adds optional 120 Hz matching for supported secondary displays.  
 > The installer is unsigned. Check its SHA-256 against the value below before running it. Setup needs an internet connection to download about 232 MB of media tools.
 
 ## Get started
 
-1. Download `FrameForge-Setup-1.2.10-x64.exe`. If you’re upgrading, close FrameForge first, then run the installer. You’ll need Windows 10 (1903+) or Windows 11 x64, [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/), and a Direct3D 11 compatible GPU with an up-to-date driver. Setup will let you know if WebView2 Runtime is missing on Windows 10.
+1. Download `FrameForge-Setup-1.2.11-x64.exe`. If you’re upgrading, close FrameForge first, then run the installer. You’ll need Windows 10 (1903+) or Windows 11 x64, [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/), and a Direct3D 11 compatible GPU with an up-to-date driver. Setup will let you know if WebView2 Runtime is missing on Windows 10.
 2. Review the download notice and choose **Install**. Setup retrieves [mpv](https://github.com/zhongfly/mpv-winbuild/releases/tag/2026-12-19-af46702b05), [FFmpeg and ffprobe](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-12-18-12-47) directly from their publishers, unpacks both archives with its built-in extractor, and checks both archives and all three executables against their expected SHA-256 hashes before installation.
 3. Open **FrameForge** from the Start menu. Choose a workspace to begin.
 
@@ -38,7 +38,7 @@ Watch local videos or enhance a browser window in real time. FrameForge can gene
 Open **Benchmark → Run test** (or **Run again** after your first run). FrameForge uses two sample clips and leaves your settings unchanged.
 
 - **Overall PC rating** rates your PC from **Bad** to **Excellent** so you know right away what FrameForge features your system handles comfortably.
-- **Smoother motion** tests how quickly your processor adds extra frames to a one-second clip. Even if CPU export is slower, your graphics card still handles live watching smoothly.
+- **Smoother motion** measures how quickly the processor adds frames to a short test clip. Use **Performance** during playback to see how your GPU handles the current video.
 - **Larger picture** tests how quickly your graphics card enlarges a four-second clip from 720p to Full HD (1080p).
 
 **What should I try?** links to the video player, browser overlay and converter. Open **Technical details** for exact fps and millisecond timings, or check **Performance** while watching your own video or browser overlay.
@@ -48,8 +48,8 @@ Open **Benchmark → Run test** (or **Run again** after your first run). FrameFo
 1. Play an unprotected video in a dedicated browser window (Chrome, Edge, Brave, Firefox, Opera, Vivaldi, etc.). Keep it visible.
 2. In **Web video**, click **Find browser windows**, choose the matching title (including its detected monitor and refresh rate) and select **Seamless overlay**.
 3. Leave **Detect video only** on. FrameForge samples motion in the selected window for about 1.25 seconds when you start, detects the full video rectangle, and measures Auto-FPS strictly inside that rectangle so browser UI animations outside the video don't skew the rate. Subtitles and controls inside the video area are included.
-4. Set **Source** to **Auto** or choose the known video rate. Leave **Upscaling** on **Display** for lowest GPU load, or choose **Lanczos (GPU)** (`Native Display`, `1080p`, `1440p`, `4K`, or custom) or **Anime4K CNN** for [anime presets and line effects](#anime4k-offline).
-5. Turn on **GPU frame generation** and set **Target FPS**. The dropdown lists the exact stutter-free Windows VSync rates supported by your active monitor (or choose **Custom…** to enter a manual cap and preview its locked VSync rate). Entry-level GPUs (≤ 6 GB VRAM) start on the **Ultra Light** motion preset by default, and you can raise any slider or preset anytime.
+4. Set **Source** to **Auto** or choose the known video rate. Web video always uses **Lanczos (GPU)**. For **Output resolution**, choose **Native Display**, **1080p**, **1440p**, **4K** or **Custom**. The picture keeps its aspect ratio.
+5. Enable **GPU frame generation** and choose **Target FPS**. The menu shows rates based on the active display and Windows presentation timing. **Custom** lets you enter a cap. If a 120 FPS overlay is on a supported secondary 144 Hz screen, **Match 120 Hz during playback** temporarily switches it to 120 Hz. This is on by default. Turn it off before starting if you prefer to keep your current refresh rate. The screen may blink briefly when switching and when FrameForge restores 144 Hz on stop.
 6. Start the overlay during a moving scene. Keep the page still until the picture appears. Check the detected size and active monitor in the status line, or switch to **Performance** to view live graphs without stopping the overlay.
 
 **If the picture moves or the crop looks wrong**, click **Scan again** after scrolling or changing layouts. A window resize stops the cropped overlay. Restart it at the new size. If detection misses a still scene, try again during motion or switch the site player to fullscreen. To enhance the entire window, turn off **Detect video only** before starting.
@@ -66,7 +66,7 @@ Open **Benchmark → Run test** (or **Run again** after your first run). FrameFo
 
 ## Anime4K offline
 
-Choose **Anime4K CNN** in **Video player → Enhancement → Upscaling → Algorithm**, the Converter’s **Export enhancement** panel, or **Web video → Upscaling**. All 12 shaders are built in. No account or model download is needed. The browser controls are in FrameForge’s desktop overlay. The separate browser extension uses its own renderer.
+Select **Anime4K CNN** in **Video player → Enhancement → Upscaling → Algorithm** or the Converter’s **Export enhancement** panel. All 12 shaders are built in. No account or model download is needed.
 
 | Preset | What it does |
 | --- | --- |
@@ -82,23 +82,23 @@ Start with **Auto** and **Mode A**. Turn on **Darken Lines** to deepen outlines 
 
 **Workgroup size** changes how GPU threads process CNN layers. Auto keeps the standard fragment shaders. Try 8×8, 16×16 or 32×8 to run those layers as compute shaders on compatible GPUs. A larger group does not guarantee faster playback.
 
-Upscaling normally starts above 1.2× enlargement on both axes. For a browser window up to 1920×1080, **Process at 2×** can enlarge the capture internally and fit it back to the window. This can increase GPU load. Line effects can run without upscaling. Check the CNN activity indicator during playback. With Anime4K in Converter, Original means 2×. The Vulkan export path accepts input up to 1080p.
+Upscaling normally starts above 1.2× enlargement on both axes. Line effects can run without upscaling. Check the CNN activity indicator during playback. With Anime4K in Converter, Original means 2×. The Vulkan export path accepts input up to 1080p.
 
 ## Tune the picture
 
 - **For animation**, start with **Anime Clean** (or **Ultra Light** / **Light** on 4–6 GB GPUs such as GTX 1650). If fast cuts cause ghosting around faces or subtitles, reduce motion strength or switch frame generation off for that scene.
-- **For smoother anime playback**, select **Web video → Anime4K CNN → Apply smooth settings**. This keeps your target FPS, selects Mode A with automatic workgroups, reduces motion processing and turns off 2× processing and both line effects. If playback still stutters, try a lower target.
+- **For smoother Web video on a lower-power GPU**, start with **Native Display** and **Ultra Light**. If late frames keep increasing, lower the target FPS. Try 50 FPS for a 100 Hz display with a 24, 25 or 30 FPS source.
 - **For 4K**, check the output size after the arrow in the status line. FrameForge preserves the picture’s aspect ratio. Upscaling cannot recover every detail missing from the original.
 
-**Target FPS** is the requested rate. **GPU draws/s** counts rendering work, including repeated pictures, and can exceed the display refresh rate. **Late frames** reached output behind schedule. **Skipped frames** were dropped. Playback depends on the source, GPU and display.
+**Target FPS** is the requested rate. **GPU draws/s** measures rendering work, including repeated pictures. **Performance** shows recent skipped, late and mistimed frames. These counts can overlap. A high draw rate alone does not confirm smooth motion.
 
 <details>
 <summary><strong>Verify the installer and manage your installation</strong></summary>
 
-In PowerShell, open the folder containing the download and run `Get-FileHash .\FrameForge-Setup-1.2.10-x64.exe -Algorithm SHA256`. Compare the result with this value.
+In PowerShell, open the folder containing the download and run `Get-FileHash .\FrameForge-Setup-1.2.11-x64.exe -Algorithm SHA256`. Compare the result with this value.
 
 ```text
-3781488598a1c671c09e01e266e763925e83f6a861e6ef7b12e6a07106decde1
+08d5f33a48f619916a0ee8110f3461a1ac81333436a627b30f2164e1765e3136
 ```
 
 If the values differ, discard the file. Keep Windows security protections enabled.
